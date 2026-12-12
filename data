@@ -1,0 +1,35 @@
+---
+claimed_at: 2026-12-12T21:23:11Z
+claimed_by: p5-moox-cmd
+class: standard
+completed: 2026-12-12T21:23:17Z
+created: 2026-11-10T03:00:15Z
+id: 7
+priority: high
+started: 2026-12-12T21:23:17Z
+status: done
+tags:
+- ci
+title: 'CI red on main: xt/perltidy.t fails on cpanfile'
+updated: 2026-12-12T21:23:17Z
+---
+
+The `CI` workflow on `main` is red at 312b906 ("Declare MooX::Options as a recommended test dependency"), step "Author tests", on perl 5.30, 5.38 and 5.40. Run: `gh run view 41950639942 -R Getty/p5-moox-cmd --log-failed`.
+
+    #   Failed test ''cpanfile''
+    xt/perltidy.t (Tests: 46 Failed: 1)
+
+The `cpanfile` as changed by that commit is not in the form `.perltidyrc` produces.
+
+## Steps
+
+1. `perltidy --profile=.perltidyrc cpanfile` and take over the result (check `git diff` touches layout only).
+2. Run the author tests the way CI does (`dzil test --author --release`, or `prove -l xt/` in a build).
+
+## Proof
+
+`xt/perltidy.t` passes locally and the next `CI` run on `main` is green.
+
+2026-12-12 21:17 Cause: cpanfile test block had aligned columns (312b906) that .perltidyrc does not produce. Fix: perltidy --profile=.perltidyrc on cpanfile, 2 lines in on test block, layout only. Verified: perltidy diff clean on cpanfile + all lib/t/xt files; prove -lr t/ green (8 files, 205 tests); prove -lr xt/ green but xt/perltidy.t SKIPS locally (Test::PerlTidy not installed), also skipped changes/kwalitee/pod-cm/spelling; dzil build ok; dzil test --author --release fails only release-changes_has_content (no Changes entry for 1.002 yet, release-manager's job). Uncommitted.
+
+2026-12-12 21:23 Committed as 9ad7419. Verified with Test::PerlTidy in a private lib: xt/perltidy.t fails on HEAD cpanfile (46 tests, 1 failed), passes with the fix (46/46). No Changes entry: layout only. dzil test --release fails only on empty NEXT in Changes, same on HEAD.
