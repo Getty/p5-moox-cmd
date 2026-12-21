@@ -1,4 +1,5 @@
 {{$NEXT}}
+  - Minimum Perl is now 5.030
 
 1.001     2026-11-24 19:24:08Z
   - Fix the module headers of all modules so that strict and warnings are
