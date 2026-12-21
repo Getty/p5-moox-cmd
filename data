@@ -1,0 +1,18 @@
+---
+class: standard
+completed: 2026-12-21T06:29:56Z
+created: 2026-12-16T20:12:04Z
+id: 9
+priority: high
+started: 2026-12-21T06:29:56Z
+status: done
+tags:
+- test
+- perltidy
+- blocker
+- size-XS
+title: cpanfile-Zeilen 18–19 perltidy-konform machen
+updated: 2026-12-21T06:29:56Z
+---
+
+Vorbestehender Blocker für k8: Im unveränderten main ist prove -lr xt/ ausschließlich in xt/perltidy.t rot; t/ ist unter Perl 5.30 grün (8 Dateien, 205 Tests). Befund liegt in cpanfile:18-19 bei der Formatierung von MooX::Options/Test::More. Ziel: roten xt/perltidy.t zuerst reproduzieren, nur die von perltidy verlangte Formatänderung anwenden, gezielt und volle t/ + xt/ prüfen, unabhängig reviewen, Release-Manager-Commit/main-Push. Danach k8 auf dem neuen main fortsetzen. Keine Tags/Releases; k8-Floor nicht in diese Karte ziehen.
