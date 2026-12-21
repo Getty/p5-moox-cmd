@@ -1,0 +1,26 @@
+---
+block_reason: 'Gate 0 is red: xt/perltidy.t fails on the pre-existing cpanfile alignment.
+  User requires no changes after a red Perl 5.30 floor gate; stop before editing cpanfile.'
+blocked: true
+class: standard
+completed: 2026-12-21T06:34:24Z
+created: 2026-12-16T19:45:54Z
+id: 8
+priority: high
+started: 2026-12-21T06:34:24Z
+status: done
+tags:
+- perl-policy
+- minimum-perl
+- size-S
+title: Mindest-Perl 5.030 in cpanfile und META festhalten
+updated: 2026-12-21T06:34:24Z
+---
+
+Übergabe aus perl-developer fleet-perl-policy. Befund: kein top-level Runtime-Requirement für perl. Bewusster Boden: Perl 5.30 aus gepflegter .github/workflows/ci.yml:20; kanonisches cpanfile-Literal `5.030` (nicht 5.30). Ziel: erste Zeile requires perl 5.030, sonst keine Requirement-Änderung; dzil build META exakt 5.030, volle Tests und Hub-Smoke mit Docker-Tag --perl 5.30 grün. Bei rotem Floor blockieren statt anheben. Isolierter Policy-Gate 0, Review, Release-Manager-Commit/main-Push. Keine Tags/Releases.
+
+2026-12-16 19:48 Isolierter Arbeitsbereich eingerichtet. Policy-Gate 0, Implementierung, Review und Release-Manager-Commit folgen in dieser Reihenfolge; bei fehlerhaftem Perl-5.30-Floor wird die Karte blockiert.
+
+2026-12-16 19:52 Inspected CLAUDE.md, cpanfile, dist.ini and .github/workflows/ci.yml. CI defines the Perl floor as 5.30 and has no repository Docker/Hub smoke command; Gate 0 will use an isolated Docker Perl 5.30 preflight before editing.
+
+2026-12-16 20:10 BLOCKED at Gate 0. Exact command: docker run --rm --init -v "$PWD:/work:ro" -w /tmp perl:5.30 sh -lc 'set -eu; perl -e "print \"perl=$^V\\n\""; cpanm --quiet --notest --installdeps --with-recommends --with-develop /work; cd /work; prove -lr t/; prove -lr xt/'. Perl v5.30.3; t/: PASS (8 files, 205 tests). xt/: FAIL in xt/perltidy.t because existing cpanfile lines 18-19 are not tidy; xt/changes.t, xt/kwalitee.t and xt/spelling.t skipped. No source changes made.
