@@ -1,0 +1,22 @@
+---
+class: standard
+completed: 2026-12-22T18:50:37Z
+created: 2026-12-22T18:12:32Z
+id: 12
+priority: high
+started: 2026-12-22T18:50:37Z
+status: done
+tags:
+- release
+- docs
+title: README and docs polish before 1.002, last gaps to the dist standard
+updated: 2026-12-22T18:50:37Z
+---
+
+Maintainer, 2026-12-22: make README.md nice and check the repo against the current standard before the 1.002 release. fleet-housecheck and fleet-perl-policy report nothing; known gaps: Changes lacks its "Revision history for MooX-Cmd" line, README has no CI badge, no picture of a command tree, no word on testing and carries a CI section that only matters to contributors.
+
+README, POD of all five modules, Changes, .gitattributes, checkout@v7 ready, uncommitted. t/ 205 pass, smoke 5.12+5.40 PASS. xt/ passes on a clean copy; in the checkout perltidy trips over old ignored build dirs. Found: execute_from_new => 0 on a command class dies; empty args are dropped; option value equal to a command name is taken as command.
+
+Second pass done: README reshaped (170 lines, snippets rerun), import options POD, core skill command_name sentence. Uncommitted.
+
+2026-12-22 18:50 Committed as 6adbc7a, pushed. Hub check: t/ 205 tests green, README and POD read.
