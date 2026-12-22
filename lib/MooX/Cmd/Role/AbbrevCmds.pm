@@ -10,11 +10,12 @@ use Carp qw(croak);
 
 =description
 
-When this role is applied, commands can be called by any unambiguous prefix.
-For example, if your app has commands C<frobnicate> and C<format>, typing
-C<frob> will match C<frobnicate>. Uses L<Text::Abbrev> internally.
+When this role is applied, the subcommands of a class can be called by any
+unambiguous prefix. For example, if your app has the commands C<frobnicate>
+and C<format>, typing C<fro> will run C<frobnicate>. It needs L<Text::Abbrev>.
 
-Compose into your top-level command class alongside L<MooX::Cmd>:
+Enable it through L<MooX::Cmd> in every class whose subcommands should be
+abbreviated:
 
   package MyApp;
   use Moo;

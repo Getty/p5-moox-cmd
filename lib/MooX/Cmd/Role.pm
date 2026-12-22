@@ -1,5 +1,5 @@
 package MooX::Cmd::Role;
-# ABSTRACT: MooX cli app commands do this
+# ABSTRACT: The role behind MooX::Cmd commands
 use strict;
 use warnings;
 our $VERSION = '1.002';
@@ -18,7 +18,7 @@ use Params::Util    qw/_ARRAY/;
 
 =synopsis
 
-=head2 using role and want behavior as MooX::Cmd
+=head2 Using the role with the behavior of MooX::Cmd
 
   package MyFoo;
 
@@ -33,7 +33,7 @@ use Params::Util    qw/_ARRAY/;
 
   my $cmd = MyFoo->new_with_cmd;
 
-=head2 using role and don't execute immediately
+=head2 Using the role without executing immediately
 
   package MyFoo;
 
@@ -51,7 +51,7 @@ use Params::Util    qw/_ARRAY/;
   my $cmd = MyFoo->new_with_cmd;
   $cmd->command_chain_end->execute($cmd->command_args, $cmd->command_chain);
 
-=head2 explicit expression of some implicit stuff
+=head2 Spelling out the defaults and renaming execute
 
   package MyFoo;
 
@@ -73,11 +73,17 @@ use Params::Util    qw/_ARRAY/;
 
 =description
 
-MooX::Cmd::Role is made for modern, flexible Moo style to tailor cli commands.
+MooX::Cmd::Role does the work of L<MooX::Cmd>: it finds the command classes,
+builds the chain of command objects for the words in C<@ARGV> and calls
+C<execute> on the last one. Its builders can be overridden to change that.
+
+Used directly, it does not execute from the constructor unless
+C<_build_command_execute_from_new> returns true, and leaving it false only
+works for an application without subcommands.
 
 =attr command_args
 
-ARRAY-REF of args on command line
+ARRAY-REF of the arguments after the matched subcommand word, empty if there is none
 
 =cut
 
@@ -85,7 +91,8 @@ has 'command_args' => (is => "ro");
 
 =attr command_chain
 
-ARRAY-REF of commands lead to this instance
+ARRAY-REF of the command objects, the application first, the most specific
+command last; all of them share it
 
 =cut
 
@@ -93,7 +100,7 @@ has 'command_chain' => (is => "ro");
 
 =attr command_chain_end
 
-COMMAND accesses the finally detected command in chain
+The most specific command object in the chain
 
 =cut
 
@@ -103,7 +110,8 @@ sub _build_command_chain_end { $_[0]->command_chain->[-1] }
 
 =attr command_name
 
-The name of the command that lead to this command, as plain string
+The name of the matched subcommand as plain string, C<undef> for the most
+specific command
 
 =cut
 
@@ -111,7 +119,7 @@ has 'command_name' => (is => "ro");
 
 =attr command_commands
 
-HASH-REF names of other commands
+HASH-REF of the subcommands: name to package
 
 =cut
 
@@ -141,7 +149,7 @@ sub _build_command_commands
 
 =attr command_base
 
-STRING base of command plugins
+STRING package below which subcommands are searched, default C<CLASS::Cmd>
 
 =cut
 
@@ -201,7 +209,7 @@ sub _build_command_execute_from_new { 0 }
 
 =method new_with_cmd
 
-initializes by searching command line args for commands and invoke them
+Searches C<@ARGV> for commands, builds the command chain and returns the object of the class it is called on
 
 =cut
 

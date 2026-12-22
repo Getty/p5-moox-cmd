@@ -1,5 +1,5 @@
 package MooX::Cmd;
-# ABSTRACT: Giving an easy Moo style way to make command organized CLI apps
+# ABSTRACT: Easy Moo way to build command organized CLI apps
 use strict;
 use warnings;
 our $VERSION = '1.002';
@@ -72,97 +72,55 @@ sub import
 
 =synopsis
 
+  #!/usr/bin/env perl
+  # myapp
   package MyApp;
+  use Moo;
+  use MooX::Cmd;    # always after "use Moo"
 
+  has greeting => ( is => 'ro', default => 'Hello' );
+
+  sub execute {
+    my ( $self, $args_ref, $chain_ref ) = @_;
+    print "Try: myapp greet NAME\n";
+  }
+
+  # myapp greet NAME
+  package MyApp::Cmd::Greet;
   use Moo;
   use MooX::Cmd;
 
   sub execute {
     my ( $self, $args_ref, $chain_ref ) = @_;
-    my @extra_argv = @{$args_ref};
-    my @chain = @{$chain_ref} # in this case only ( $myapp )
-                              # where $myapp == $self
+    my $app = $chain_ref->[0];    # the chain ends with $self
+    print $app->greeting, ", @$args_ref!\n";
   }
 
-  1;
-
-  package MyApp::Cmd::Command;
-  # for "myapp command"
-
+  # myapp greet twice NAME
+  package MyApp::Cmd::Greet::Cmd::Twice;
   use Moo;
   use MooX::Cmd;
 
-  # gets executed on "myapp command" but not on "myapp command command"
-  # there MyApp::Cmd::Command still gets instantiated and for the chain
   sub execute {
     my ( $self, $args_ref, $chain_ref ) = @_;
-    my @chain = @{$chain_ref} # in this case ( $myapp, $myapp_cmd_command )
-                              # where $myapp_cmd_command == $self
+    print $chain_ref->[0]->greeting, ", @$args_ref!\n" for 1 .. 2;
   }
 
-  1;
-
-  package MyApp::Cmd::Command::Cmd::Command;
-  # for "myapp command command"
-
-  use Moo;
-  use MooX::Cmd;
-
-  # gets executed on "myapp command command" and will not get instantiated
-  # on "myapp command" cause it doesnt appear in the chain there
-  sub execute {
-    my ( $self, $args_ref, $chain_ref ) = @_;
-    my @chain = @{$chain_ref} # in this case ( $myapp, $myapp_cmd_command,
-                              # $myapp_cmd_command_cmd_command )
-                              # where $myapp_cmd_command_cmd_command == $self
-  }
-
-  package MyZapp;
-
-  use Moo;
-  use MooX::Cmd execute_from_new => 0;
-
-  sub execute {
-    my ( $self ) = @_;
-    my @extra_argv = @{$self->command_args};
-    my @chain = @{$self->command_chain} # in this case only ( $myzapp )
-                              # where $myzapp == $self
-  }
-
-  1;
-
-  package MyZapp::Cmd::Command;
-  # for "myapp command"
-
-  use Moo;
-  use MooX::Cmd execute_from_new => 0;
-
-  # gets executed on "myapp command" but not on "myapp command command"
-  # there MyApp::Cmd::Command still gets instantiated and for the chain
-  sub execute {
-    my ( $self ) = @_;
-    my @extra_argv = @{$self->command_args};
-    my @chain = @{$self->command_chain} # in this case ( $myzapp, $myzapp_cmd_command )
-                              # where $myzapp_cmd_command == $self
-  }
-
-  1;
   package main;
-
-  use MyApp;
-
-  MyZapp->new_with_cmd->execute();
   MyApp->new_with_cmd;
 
-  1;
+In a real application every package lives in its own file below C<lib/>.
 
 =description
 
-Eases the writing of command line utilities, accepting commands and
-subcommands and so on. These commands can form a tree, which is
-mirrored in the package structure. On invocation each command along
-the path through the tree (starting from the toplevel command
-through to the most specific one) is instantiated.
+Eases writing command line utilities with commands, subcommands and
+so on. The commands form a tree which is mirrored in the package
+structure: the package C<MyApp::Cmd::Greet> is the command C<greet>
+of C<MyApp>. On invocation every command along the path through the
+tree (from the toplevel command to the most specific one) is
+instantiated.
+
+C<use MooX::Cmd> belongs after C<use Moo>.
 
 Each command needs to have an C<execute> function, accepting three
 parameters:
@@ -175,8 +133,8 @@ A reference to the specific L<MooX::Cmd> object that is executing.
 
 =item C<args>
 
-An ArrayRef of arguments passed to C<self>. This only encompasses
-arguments of the most specific (read: right-most) command.
+An ArrayRef of the arguments after the command word of the most
+specific (read: right-most) command, including its options.
 
 =item C<chain>
 
@@ -187,7 +145,10 @@ the command line.
 
 B<Note that only the execute function of the most specific command is executed.>
 
-=head3 L<MooX::Cmd> Attributes
+The constructor C<new_with_cmd> runs that function itself and keeps what
+it returns as an ArrayRef in C<execute_return>.
+
+=head2 L<MooX::Cmd> Attributes
 
 Each command has some attributes set by L<MooX::Cmd> during
 initialization:
@@ -200,19 +161,75 @@ Same as C<chain> argument to C<execute>.
 
 =item C<command_name>
 
-The name of the command as found on the command line.
+The name of the subcommand found below this command, C<undef> for the
+most specific command.
 
 =item C<command_commands>
 
-HashRef of available subcommands for this command.
+HashRef of the available subcommands: name to package.
 
 =item C<command_args>
 
-ArrayRef of remaining arguments after command parsing.
+ArrayRef of the arguments after the subcommand word, empty for the most
+specific command. Use the C<args> parameter of C<execute>.
 
 =item C<command_base>
 
 The base namespace for searching subcommand plugins.
+
+=back
+
+=head2 Import Options
+
+  use MooX::Cmd execute_method_name => 'run', base => 'MyApp::Command';
+
+An option applies to the class whose C<use> line names it, so each command
+class sets its own.
+
+=over
+
+=item C<base>
+
+Package below which the subcommands of this class are searched. Default:
+the class name followed by C<::Cmd>.
+
+=item C<execute_from_new>
+
+Whether the constructor runs the command. Default C<1>. C<0> is for an
+application without subcommands, which then calls C<execute> itself. It has
+a limit: set on the application, a selected subcommand still runs from the
+constructor; set on a command class, C<new_with_cmd> dies when that command
+is selected.
+
+=item C<execute_method_name>
+
+Name of the method which runs the command. Default C<execute>.
+
+=item C<execute_return_method_name>
+
+Name under which the return value of the command is kept. An accessor of
+that name is added to the class, and C<execute_return> stays C<undef>.
+Default C<execute_return>.
+
+=item C<creation_method_name>
+
+Name of the constructor added to the class. Default C<new_with_cmd>.
+
+=item C<creation_chain_methods>
+
+ArrayRef of constructor names, or a single name; the first one the class
+has creates the object. Default C<['new_with_options', 'new']>.
+
+=item C<with_config_from_file>
+
+When true, the class reads config files, see
+L<MooX::Cmd::Role::ConfigFromFile>. Needs L<MooX::ConfigFromFile>. Off by
+default.
+
+=item C<with_abbrev_cmds>
+
+When true, the subcommands of the class can be abbreviated, see
+L<MooX::Cmd::Role::AbbrevCmds>. Needs L<Text::Abbrev>. Off by default.
 
 =back
 
@@ -229,7 +246,7 @@ The base namespace for searching subcommand plugins.
     my ($self,$args,$chain) = @_;
     printf("%s.execute(\$self,[%s],[%s])\n",
       ref($self),                       # which command is executing?
-      join(", ", @$args ),              # what where the arguments?
+      join(", ", @$args ),              # what were the arguments?
       join(", ", map { ref } @$chain)   # what's in the command chain?
     );
   }
@@ -340,13 +357,12 @@ A sample invocation
 
   $ ./MyApp.pl some --stuff frobnicate arg1
   MyApp::Cmd::frobnicate.execute($self,[arg1],[MyApp, MyApp::Cmd::frobnicate])
-  MyApp->somevar = someval
+  MyApp->somevar = 'someval'
 
 
 =head2 L<MooX::Options> integration
 
-You can integrate L<MooX::Options> simply by using it and declaring
-some options, like so:
+To get option parsing, use L<MooX::Options> and declare some options:
 
   #!/usr/bin/env perl
   package MyApp;
@@ -358,7 +374,7 @@ some options, like so:
 
   sub execute {
     my ($self,$args,$chain) = @_;
-    print "debugging enabled!\n" if $self->{debug};
+    print "debugging enabled!\n" if $self->debug;
   }
 
   package main;
@@ -369,8 +385,9 @@ A sample invocation
   $ ./MyApp-Options.pl --debug
   debugging enabled!
 
-B<Note, that each command and subcommand has its own options.>, so options are
-parsed for the specific context and used for the instantiation:
+B<Note that each command and subcommand has its own options.> They are
+written after the command word they belong to and are used to instantiate
+that command:
 
   $ ./MyApp.pl --argformyapp command --argformyappcmdcommand ...
 

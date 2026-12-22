@@ -1,5 +1,5 @@
 package MooX::Cmd::Tester;
-# ABSTRACT: MooX cli app commands tester
+# ABSTRACT: Test helper for MooX::Cmd applications
 use strict;
 use warnings;
 our $VERSION = '1.002';
@@ -27,26 +27,28 @@ BEGIN
 
 =synopsis
 
-  use MooX::Cmd::Tester;
   use Test::More;
+  use MooX::Cmd::Tester;    # before the application, to catch its exit
+  use MyApp;
 
-  use MyFoo;
+  my $rv = test_cmd_ok( MyApp => [qw( greet World )] );
 
-  # basic tests as instance check, initialization check etc. is done there
-  my $rv = test_cmd( MyFoo => [ command(s) option(s) ] );
+  is( $rv->stdout, "Hello, World!\n", 'greets' );
+  is( $rv->stderr, '', 'no warnings' );
+  is_deeply( $rv->execute_rv, [1], 'return value of execute' );
+  is( $rv->exit_code, 0, 'success' );
 
-  like( $rv->stdout, qr/operation successful/, "Command performed" );
-  like( $rv->stderr, qr/patient dead/, "Deal with expected command error" );
+  done_testing;
 
-  is_deeply( $rv->execute_rv, \@expected_return_values, "got what I deserve?" );
-
-  cmp_ok( $rv->exit_code, "==", 0, "Command successful" );
+C<MyApp> is the application of the L<MooX::Cmd/SYNOPSIS>.
 
 =description
 
 The test coverage of most CLI apps is somewhere between poor and wretched.
-With the same approach as L<App::Cmd::Tester> comes MooX::Cmd::Tester to
-ease writing tests for CLI apps.
+MooX::Cmd::Tester takes the same approach as L<App::Cmd::Tester> to ease
+writing tests for them: the application runs inside the test process, and
+C<exit> in code compiled after this module is loaded ends the command
+instead of the test.
 
 =method result_class
 
@@ -61,11 +63,11 @@ sub result_class { 'MooX::Cmd::Tester::Result' }
 
   my $rv = test_cmd( MyApp => \@argv );
 
-test_cmd invokes the app with given argv as if would be invoked from
-command line and captures the output, the return values and exit code.
+test_cmd invokes the app with the given argv as if it was called from the
+command line and captures the output, the return values and the exit code.
 
-Some minor tests are done to prove whether class matches, execute succeeds,
-command_name and command_chain are not totally scrambled.
+It runs some tests of its own, which check that the class, the command name
+and the command chain fit the arguments.
 
 It returns an object with following attributes/accessors:
 
@@ -85,7 +87,8 @@ It returns an object with following attributes/accessors:
 
 =item execute_rv - return values from execute
 
-=item exit_code - 0 on success, $! when error occurred and $! available, -1 otherwise
+=item exit_code - the code passed to C<exit>, 0 on success, on an error C<$!> if
+set and -1 otherwise
 
 =back
 
@@ -114,8 +117,8 @@ sub test_cmd
 
   my $rv = test_cmd_ok( MyApp => \@argv );
 
-Runs C<test_cmd> and expects it being successful - command_name must be in
-command_commands, etc.
+Runs C<test_cmd> and additionally tests that there was no error (a call of
+C<exit> counts as one) and that the command name is a known command.
 
 Returns the same object C<test_cmd> returns.
 

@@ -55,7 +55,7 @@ the framework and needs a `Changes` entry and a test that pins it.
 `command_args` (ro) — the arguments left after the command words were consumed.
 `command_chain` (ro) — the instantiated chain, application first, deepest command
 last; `command_chain_end` (lazy) — its last element. `command_name` (ro) — the
-name of the command that was matched. `command_commands` (lazy) — hashref of
+name of the subcommand matched below this object, `undef` on the deepest command. `command_commands` (lazy) — hashref of
 command name → command package. `command_base` (lazy) — the search prefix for
 command classes.
 `command_execute_method_name` (lazy) — `execute`; `command_execute_return_method_name`

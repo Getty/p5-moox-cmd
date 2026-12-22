@@ -19,7 +19,7 @@ jobs:
       matrix:
         perl: ['5.12', '5.30', '5.38', '5.40']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shogo82148/actions-setup-perl@v1
         with:
           perl-version: ${{ matrix.perl }}
