@@ -84,7 +84,7 @@ Full documentation is available on [MetaCPAN](https://metacpan.org/pod/MooX::Cmd
 
 ## Continuous integration
 
-GitHub Actions (`.github/workflows/ci.yml`) runs `prove -lr t/` and `prove -lr xt/` on Perl 5.30, 5.38 and 5.40 for every push and pull request. The workflow only tests; it never releases or uploads.
+GitHub Actions (`.github/workflows/ci.yml`) runs `prove -lr t/` on Perl 5.12, 5.30, 5.38 and 5.40 and `prove -lr xt/` on Perl 5.30, 5.38 and 5.40 for every push and pull request. The workflow only tests; it never releases or uploads.
 
 ## License
 

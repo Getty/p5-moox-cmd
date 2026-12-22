@@ -72,4 +72,4 @@ edges.
 - Every module under `lib/` carries `our $VERSION` after `use strict; use warnings;`.
 - The skills under `.claude/skills/` are installed by skilletor; `moox-cmd-core` is the
   repo's own.
-- CI: `.github/workflows/ci.yml` runs `t/` and `xt/` on Perl 5.30, 5.38 and 5.40; it never releases.
+- CI: `.github/workflows/ci.yml` runs `t/` on Perl 5.12, 5.30, 5.38 and 5.40 and `xt/` on Perl 5.30, 5.38 and 5.40; it never releases.

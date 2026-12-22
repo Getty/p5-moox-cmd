@@ -149,4 +149,4 @@ and the execute contract), `02-moox-options.t` (the creation chain with
 config fixtures under `etc/`. `prove -lr t/` runs the suite, `prove -lr xt/` the
 author tests (perlcritic, pod coverage, changes, kwalitee, perltidy). The tests of
 the optional roles skip when their dependency is absent; a skip is a hole in the
-coverage, not a pass. CI runs both on Perl 5.30, 5.38 and 5.40.
+coverage, not a pass. CI runs `t/` on Perl 5.12, 5.30, 5.38 and 5.40 and `xt/` on Perl 5.30, 5.38 and 5.40.

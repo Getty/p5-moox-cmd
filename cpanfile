@@ -1,4 +1,4 @@
-requires 'perl', '5.030';
+requires 'perl', '5.012';
 requires 'Carp';
 requires 'List::MoreUtils',   '0.406';
 requires 'Module::Pluggable', '4.8';
