@@ -1,0 +1,21 @@
+---
+class: standard
+completed: 2026-12-22T05:03:07Z
+created: 2026-12-22T04:03:07Z
+id: 11
+priority: low
+started: 2026-12-22T04:49:59Z
+status: done
+tags:
+- tests
+title: MooX::Options subtest in t/03-params.t never runs
+updated: 2026-12-22T05:03:07Z
+---
+
+The last SKIP block of t/03-params.t evals `use MooX::Options 4.100; use OptionTestApp;` outside a Moo class, so MooX::Options refuses to load and the test skips even with the module installed. Found while working k10 (2026-12-22).
+
+Done looks like: with MooX::Options installed the test runs and passes; without it, it skips.
+
+t/03-params.t: MooX::Options subtest now runs (40/40) and skips only without MooX::Options; test was wrong, module right. Audit: cpanfile (Capture::Tiny, Test::More, Exporter, parent runtime; FindBin test; Hash::Merge dropped), README and Role POD examples fixed, Tester POD cmd, Changes. prove t/ 205 ok, xt ok (5 files skipped), dzil build ok, smoke 5.12 and 5.40 PASS. Tree commit-ready.
+
+2026-12-22 05:02 Committed as 1a6e568, pushed to main. Hub check: t/ 205 and xt/ 10 tests green; smoke PASS on 5.12 and 5.40.
