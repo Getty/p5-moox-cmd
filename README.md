@@ -9,6 +9,8 @@ MooX::Cmd makes it easy to build command-line applications with nested subcomman
 ## Quick Start
 
 ```perl
+use v5.12;
+
 package MyApp;
 use Moo;
 use MooX::Cmd;
@@ -54,6 +56,8 @@ Each command in the chain is instantiated. Only the most specific (deepest) comm
 ## With MooX::Options
 
 ```perl
+use v5.12;
+
 package MyApp;
 use Moo;
 use MooX::Cmd;

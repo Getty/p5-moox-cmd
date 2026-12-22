@@ -73,7 +73,7 @@ It returns an object with following attributes/accessors:
 
 =item app - Name of package of App
 
-=item cmd - Name of executed (1st level) command
+=item cmd - The application object; its L<MooX::Cmd::Role/command_chain> holds the commands
 
 =item stdout - Content of stdout
 

@@ -22,9 +22,12 @@ use Params::Util    qw/_ARRAY/;
 
   package MyFoo;
 
-  with MooX::Cmd::Role;
+  use Moo;
+  with 'MooX::Cmd::Role';
 
   sub _build_command_execute_from_new { 1 }
+
+  sub execute { }
 
   package main;
 
@@ -34,31 +37,26 @@ use Params::Util    qw/_ARRAY/;
 
   package MyFoo;
 
-  with MooX::Cmd::Role;
-  use List::MoreUtils qw/ first_idx /;
+  use Moo;
+  with 'MooX::Cmd::Role';
 
   sub _build_command_base { "MyFoo::Command" }
 
   sub _build_command_execute_from_new { 0 }
 
-  sub execute {
-      my $self = shift;
-      my $chain_idx = first_idx { $self == $_ } @{$self->command_chain};
-      my $next_cmd = $self->command_chain->{$chain_idx+1};
-      $next_cmd->owner($self);
-      $next_cmd->execute;
-  }
+  sub execute { }
 
   package main;
 
   my $cmd = MyFoo->new_with_cmd;
-  $cmd->command_chain->[-1]->run();
+  $cmd->command_chain_end->execute($cmd->command_args, $cmd->command_chain);
 
 =head2 explicit expression of some implicit stuff
 
   package MyFoo;
 
-  with MooX::Cmd::Role;
+  use Moo;
+  with 'MooX::Cmd::Role';
 
   sub _build_command_base { "MyFoo::Command" }
 
@@ -66,10 +64,12 @@ use Params::Util    qw/_ARRAY/;
 
   sub _build_command_execute_from_new { 0 }
 
+  sub run { }
+
   package main;
 
   my $cmd = MyFoo->new_with_cmd;
-  $cmd->command_chain->[-1]->run();
+  $cmd->command_chain_end->run;
 
 =description
 

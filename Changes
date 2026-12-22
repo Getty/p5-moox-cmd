@@ -1,5 +1,12 @@
 {{$NEXT}}
   - Minimum Perl is now 5.012
+  - Require Capture::Tiny and Test::More at runtime, as MooX::Cmd::Tester
+    loads them.
+  - Drop the recommendation of Hash::Merge, which nothing in this
+    distribution uses.
+  - Fix the examples in the README and in the MooX::Cmd::Role documentation
+    so that they run, and describe what the cmd accessor of the test result
+    returns.
 
 1.001     2026-11-24 19:24:08Z
   - Fix the module headers of all modules so that strict and warnings are

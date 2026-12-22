@@ -1,5 +1,7 @@
 requires 'perl', '5.012';
+requires 'Capture::Tiny';
 requires 'Carp';
+requires 'Exporter';
 requires 'List::MoreUtils',   '0.406';
 requires 'Module::Pluggable', '4.8';
 requires 'Module::Runtime';
@@ -8,13 +10,14 @@ requires 'Package::Stash', '0.33';
 requires 'Params::Util',   '0.37';
 requires 'Regexp::Common', '2011121001';
 requires 'Scalar::Util';
+requires 'Test::More';
 requires 'Text::ParseWords';
-recommends 'Hash::Merge',          '0.299';
+requires 'parent';
 recommends 'MooX::ConfigFromFile', '0.008';
 recommends 'Text::Abbrev';
 
 on test => sub {
-    requires 'Capture::Tiny';
+    requires 'FindBin';
     requires 'MooX::ConfigFromFile', '0.008';
     recommends 'MooX::Options', '4.100';
     requires 'Test::More', '0.98';
