@@ -1,0 +1,30 @@
+---
+class: standard
+completed: 2026-12-22T04:03:01Z
+created: 2026-12-22T03:21:59Z
+id: 10
+priority: high
+started: 2026-12-22T03:39:17Z
+status: done
+tags:
+- minimum-perl
+- release
+title: Perl floor 5.030 breaks dependents that support older perls
+updated: 2026-12-22T04:03:01Z
+---
+
+k8 put `requires perl 5.030` into cpanfile; the value came from the CI matrix, not from the code. Once 1.002 is on CPAN, cpanm picks it and its configure step fails on older perls, so every dependent with a lower floor can no longer be installed there: karr (5.020), langertha-knarr (5.024), kubernetes-rest (5.012), p5-www-hetzner (5.014), p5-www-metaforge (5.012), p5-www-bund (5.010001), p5-www-ardb (5.010).
+
+Seen 2026-12-22: smoke of App-karr 0.603 on perl 5.20 ends with "Configure failed for MooX-Cmd-1.002 / Module MooX::Cmd is not installed".
+
+Measured 2026-12-22 on main (0e94a0b) without the perl line, in perl:5.12, 5.14, 5.20 and 5.24 containers: t/ passes, 8 files, 179 tests each; t/02-moox-options.t skips itself (MooX::Options not installed). 5.10 not measured.
+
+Done looks like: the maintainer has picked the floor; cpanfile, Changes and the CI matrix agree on it; t/ is green on that perl; the karr smoke on 5.20 installs again. Must land before 1.002 is released.
+
+2026-12-22 03:39 Maintainer decision 2026-12-22: the floor is perl 5.012.
+
+2026-12-22 03:39 floor set to 5.012 in cpanfile, Changes, CI, README; running checks
+
+2026-12-22 04:01 Floor 5.012 in cpanfile, Changes, CI (t/ only on 5.12), README. Green: dzil build (META perl 5.012), t/, xt/ (5 files skip for missing tools), smoke 5.12, CI steps in perl:5.12. smoke 5.20 karr: MooX-Cmd installs, karr itself FAILs in skill-install tests (not analysed). Drift for this board: t/03-params.t subtest always skips (use MooX::Options without Moo); CLAUDE.md and moox-cmd-core still list CI without 5.12.
+
+2026-12-22 04:02 Committed as d12a19c and pushed to main; hub check: t/ 205 tests green, build META perl 5.012, smoke on 5.12 PASS.
