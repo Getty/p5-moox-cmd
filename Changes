@@ -1,6 +1,6 @@
 Revision history for MooX-Cmd
 
-{{$NEXT}}
+1.002     2026-12-23 20:04:54Z
   - new_with_cmd no longer dies when the selected command class sets
     execute_from_new => 0.
   - Empty string arguments are no longer dropped from @ARGV.
