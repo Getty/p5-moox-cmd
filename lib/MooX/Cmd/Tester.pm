@@ -2,7 +2,7 @@ package MooX::Cmd::Tester;
 # ABSTRACT: Test helper for MooX::Cmd applications
 use strict;
 use warnings;
-our $VERSION = '1.002';
+our $VERSION = '1.003';
 
 require Exporter;
 use Test::More import => ['!pass'];

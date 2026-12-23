@@ -2,7 +2,7 @@ package MooX::Cmd;
 # ABSTRACT: Easy Moo way to build command organized CLI apps
 use strict;
 use warnings;
-our $VERSION = '1.002';
+our $VERSION = '1.003';
 
 use Carp qw(croak);
 use Package::Stash;
