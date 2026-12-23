@@ -1,0 +1,25 @@
+---
+class: standard
+completed: 2026-12-23T03:25:42Z
+created: 2026-12-22T18:46:00Z
+id: 13
+priority: medium
+started: 2026-12-23T01:47:59Z
+status: done
+tags:
+- bug
+title: execute_from_new => 0 on a command class dies in new_with_cmd
+updated: 2026-12-23T03:25:42Z
+---
+
+Reproduced 2026-12-22 on main: application A with `use MooX::Cmd;`, command A::Cmd::x with `use MooX::Cmd execute_from_new => 0;`. `A->new_with_cmd` with `x hallo` in @ARGV dies: "Cant use an undefined value as an ARRAY reference at lib/MooX/Cmd/Role.pm line 316". _initialize_from_cmd dereferences the return value the command never stored, since it did not execute. The old synopsis showed exactly this use.
+
+Done looks like: the call returns the application, nothing is executed, execute_return is unset or an empty list (decide and document), and command_chain_end->execute works; test in t/.
+
+Branch k13-k14 (986963a, 9693322): new_with_cmd returns when the selected command class sets execute_from_new => 0; execute_return is []. t/08 red before, green after. Open: MooX::Cmd::Tester sees [] and does not run the chain end itself; skill moox-cmd-core still says execute_return stays undef.
+
+review correction started
+
+Review correction in a0968c4: execute_return stays undef until the command has run; tester passes \@ARGV and chain.
+
+Tester passes args and chain to subcommands only; t/03-params.t equals main again.
