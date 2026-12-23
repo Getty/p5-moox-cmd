@@ -203,8 +203,7 @@ L<MooX::Cmd::Role>, follows the setting of its parent. Then run it yourself:
   my $app = MyApp->new_with_cmd;
   $app->command_chain_end->execute(\@ARGV, $app->command_chain);
 
-When a subcommand is selected which did not run, C<execute_return> of the
-application is an empty ArrayRef, or C<undef> for a plain command class.
+C<execute_return> stays C<undef> until the command has run.
 
 =item C<execute_method_name>
 

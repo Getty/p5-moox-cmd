@@ -142,10 +142,11 @@ command** is the only one whose `execute` runs.
 
 ## Tests
 
-`t/` holds eight files: `00-load.t` (the modules load), `01-simple.t` (the chain
+`t/` holds ten files: `00-load.t` (the modules load), `01-simple.t` (the chain
 and the execute contract), `02-moox-options.t` (the creation chain with
 `MooX::Options`), `03-params.t`, `04-moox-configfromfile.t`, `05-text-abbrev.t`,
-`06-abbrev-configfromfile.t` and `07-optional-deps.t`. The applications live under `t/lib/`, the
+`06-abbrev-configfromfile.t`, `07-optional-deps.t`, `08-execute-from-new.t` (commands which do
+not run from the constructor) and `09-args.t` (the arguments arrive as given). The applications live under `t/lib/`, the
 config fixtures under `etc/`. `prove -lr t/` runs the suite, `prove -lr xt/` the
 author tests (perlcritic, pod coverage, changes, kwalitee, perltidy). The tests of
 the optional roles skip when their dependency is absent; a skip is a hole in the

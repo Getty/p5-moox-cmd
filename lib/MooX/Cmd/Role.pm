@@ -310,8 +310,8 @@ sub _initialize_from_cmd
         {
             @cmd_create_params{qw(command_chain)} = @$self{qw(command_chain)};
             $cmd_plugin = $creation_method->($cmd, %cmd_create_params);
-            $self->{$self->command_execute_return_method_name} =
-              [@{$call_indirect_method->($cmd_plugin, "command_execute_return_method_name") || []}];
+            my $return = $call_indirect_method->($cmd_plugin, "command_execute_return_method_name");
+            $return and $self->{$self->command_execute_return_method_name} = [@$return];
         }
         else
         {

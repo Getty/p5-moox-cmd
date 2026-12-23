@@ -195,7 +195,8 @@ sub _run_with_capture
                 $command_execute_from_new and $command_execute_from_new = $command_execute_from_new->($cce);
                 $command_execute_from_new or $command_execute_method_name = $cce->can('command_execute_method_name');
                 $command_execute_method_name
-                  and $execute_rv = [$cce->can($command_execute_method_name->($cce))->($cce)];
+                  and $execute_rv =
+                  [$cce->can($command_execute_method_name->($cce))->($cce, \@ARGV, $cmd->command_chain)];
             }
             1;
         } or $error = 1;

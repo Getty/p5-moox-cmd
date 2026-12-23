@@ -18,7 +18,7 @@ use ThirdTestApp;
     my $cmd            = SecondTestApp->new_with_cmd(command_execute_method_name => "run");
     my $rv             = test_cmd_ok($cmd, []);
     my @execute_return = @{$rv->execute_rv};
-    is_deeply(\@execute_return, [$cmd], 'Checking result of "SecondTestApp(command_base => "SecondTestApp::Cmd") => []"');
+    is_deeply(\@execute_return, [$cmd, [], $cmd->command_chain], 'Checking result of "SecondTestApp(command_base => "SecondTestApp::Cmd") => []"');
 }
 
 {
@@ -26,7 +26,7 @@ use ThirdTestApp;
     my $cmd            = SecondTestApp->new_with_cmd(command_base => "SecondTestApp::Cmd");
     my $rv             = test_cmd_ok($cmd, []);
     my @execute_return = @{$rv->execute_rv};
-    is_deeply(\@execute_return, [$cmd], 'Checking result of "SecondTestApp(command_base => "SecondTestApp::Cmd") => []"');
+    is_deeply(\@execute_return, [$cmd, [], $cmd->command_chain], 'Checking result of "SecondTestApp(command_base => "SecondTestApp::Cmd") => []"');
 }
 
 {
@@ -34,7 +34,7 @@ use ThirdTestApp;
     my $cmd            = SecondTestApp->new_with_cmd(command_creation_chain_methods => "new");
     my $rv             = test_cmd_ok($cmd, []);
     my @execute_return = @{$rv->execute_rv};
-    is_deeply(\@execute_return, [$cmd], 'Checking result of "SecondTestApp(command_creation_chain_methods => "new") => []"');
+    is_deeply(\@execute_return, [$cmd, [], $cmd->command_chain], 'Checking result of "SecondTestApp(command_creation_chain_methods => "new") => []"');
 }
 
 {
@@ -47,7 +47,7 @@ use ThirdTestApp;
     );
     my $rv             = test_cmd_ok($cmd, []);
     my @execute_return = @{$rv->execute_rv};
-    is_deeply(\@execute_return, [$cmd],
+    is_deeply(\@execute_return, [$cmd, [], $cmd->command_chain],
         'Checking result of "SecondTestApp(command_commands => {ifc => "SecondTestApp::Cmd::ifc", cwo => "SecondTestApp::Cmd::cwo"}) => []"'
     );
 }
@@ -60,7 +60,7 @@ use ThirdTestApp;
     );
     my $rv             = test_cmd_ok($cmd, []);
     my @execute_return = @{$rv->execute_rv};
-    is_deeply(\@execute_return, [$cmd], 'Checking result of "SecondTestApp(command_base => "SecondTestApp::Cmd") => []"');
+    is_deeply(\@execute_return, [$cmd, [], $cmd->command_chain], 'Checking result of "SecondTestApp(command_base => "SecondTestApp::Cmd") => []"');
 }
 
 {
@@ -82,7 +82,7 @@ use ThirdTestApp;
     my $cmd            = SecondTestApp->new_with_cmd(command_execute_return_method_name => "was_haste");
     my $rv             = test_cmd_ok($cmd, []);
     my @execute_return = @{$rv->execute_rv};
-    is_deeply(\@execute_return, [$cmd],
+    is_deeply(\@execute_return, [$cmd, [], $cmd->command_chain],
         'Checking result of "SecondTestApp(command_execute_return_method_name => "was_haste") => []"');
 }
 

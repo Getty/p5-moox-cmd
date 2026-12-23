@@ -66,7 +66,7 @@ edges.
 
 ## State of the code
 
-- `prove -lr t/` runs eight files; the tests of the optional
+- `prove -lr t/` runs ten files; the tests of the optional
   roles run because `MooX::ConfigFromFile` and `Text::Abbrev` are test requirements.
 - `LICENSE` is tracked and `dist.ini` carries `copyright_year`, so `dzil build` runs.
 - Every module under `lib/` carries `our $VERSION` after `use strict; use warnings;`.
