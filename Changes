@@ -1,6 +1,8 @@
 Revision history for MooX-Cmd
 
 {{$NEXT}}
+  - new_with_cmd no longer dies when the selected command class sets
+    execute_from_new => 0.
   - Minimum Perl is now 5.012.
   - Capture::Tiny and Test::More are runtime requirements, as MooX::Cmd::Tester
     loads them; Hash::Merge is no longer recommended.

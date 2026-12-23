@@ -195,11 +195,17 @@ the class name followed by C<::Cmd>.
 
 =item C<execute_from_new>
 
-Whether the constructor runs the command. Default C<1>. C<0> is for an
-application without subcommands, which then calls C<execute> itself. It has
-a limit: set on the application, a selected subcommand still runs from the
-constructor; set on a command class, C<new_with_cmd> dies when that command
-is selected.
+Whether the constructor runs the command. Default C<1>. The class of the
+selected command decides, so set C<0> in every command class that must not
+run by itself; a command class without C<use MooX::Cmd> follows the setting
+of its parent. Then run it yourself:
+
+  my $app = MyApp->new_with_cmd;
+  $app->command_chain_end->execute(\@ARGV, $app->command_chain);
+
+When a subcommand is selected which did not run, C<execute_return> of the
+application is an empty ArrayRef, or C<undef> for a command class without
+C<use MooX::Cmd>.
 
 =item C<execute_method_name>
 

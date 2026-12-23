@@ -78,8 +78,7 @@ builds the chain of command objects for the words in C<@ARGV> and calls
 C<execute> on the last one. Its builders can be overridden to change that.
 
 Used directly, it does not execute from the constructor unless
-C<_build_command_execute_from_new> returns true, and leaving it false only
-works for an application without subcommands.
+C<_build_command_execute_from_new> returns true.
 
 =attr command_args
 
@@ -313,7 +312,7 @@ sub _initialize_from_cmd
             @cmd_create_params{qw(command_chain)} = @$self{qw(command_chain)};
             $cmd_plugin = $creation_method->($cmd, %cmd_create_params);
             $self->{$self->command_execute_return_method_name} =
-              [@{$call_indirect_method->($cmd_plugin, "command_execute_return_method_name")}];
+              [@{$call_indirect_method->($cmd_plugin, "command_execute_return_method_name") || []}];
         }
         else
         {
