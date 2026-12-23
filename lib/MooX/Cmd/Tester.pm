@@ -8,6 +8,7 @@ require Exporter;
 use Test::More import => ['!pass'];
 use Package::Stash;
 use Capture::Tiny qw(:all);
+use Scalar::Util  qw(refaddr);
 
 use parent qw(Test::Builder::Module Exporter);
 
@@ -196,7 +197,9 @@ sub _run_with_capture
                 $command_execute_from_new or $command_execute_method_name = $cce->can('command_execute_method_name');
                 $command_execute_method_name
                   and $execute_rv =
-                  [$cce->can($command_execute_method_name->($cce))->($cce, \@ARGV, $cmd->command_chain)];
+                  [$cce->can($command_execute_method_name->($cce))
+                      ->($cce, refaddr($cce) == refaddr($cmd) ? () : (\@ARGV, $cmd->command_chain))
+                  ];
             }
             1;
         } or $error = 1;
