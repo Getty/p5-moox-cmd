@@ -1,0 +1,21 @@
+---
+class: standard
+completed: 2026-12-23T03:25:48Z
+created: 2026-12-22T18:46:06Z
+id: 14
+priority: medium
+started: 2026-12-23T01:48:10Z
+status: done
+tags:
+- bug
+title: Empty string arguments are dropped
+updated: 2026-12-23T03:25:48Z
+---
+
+Reproduced 2026-12-22 on main: `myapp greet "" x` hands execute only ["x"]. _initialize_from_cmd builds @args with shellwords(join " ", map { quotemeta } @ARGV); quotemeta of "" is "", which shellwords drops. Nothing is gained by the round trip.
+
+Done looks like: @args is @ARGV; an empty argument arrives, also before and after the command word; test in t/.
+
+Branch k13-k14 (b58702d): @args = @ARGV, Text::ParseWords gone from Role.pm and cpanfile. t/09 red before (empty string only), green after. Open: agent file moox-cmd-release-manager.md still lists Text::ParseWords.
+
+a0968c4: t/09 passes command_base (no warnings), agent file no longer lists Text::ParseWords.
