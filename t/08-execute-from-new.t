@@ -29,15 +29,15 @@ for my $case (@cases)
     my ($name, $argv, $params, $chain) = @$case;
 
     subtest $name => sub {
-        local @ARGV           = @$argv;
+        local @ARGV = @$argv;
         local @NoExecApp::EXECUTED;
 
         my $app = eval { NoExecApp->new_with_cmd(@$params) };
         is($@, '', 'new_with_cmd does not die');
         isa_ok($app, 'NoExecApp') or return;
-        is_deeply(\@NoExecApp::EXECUTED, [], 'nothing is executed');
-        is_deeply([map { ref } @{$app->command_chain}], $chain, 'the chain is complete');
-        is_deeply([@ARGV], ['hallo'], '@ARGV holds the arguments of the command');
+        is_deeply(\@NoExecApp::EXECUTED,                [],        'nothing is executed');
+        is_deeply([map { ref } @{$app->command_chain}], $chain,    'the chain is complete');
+        is_deeply([@ARGV],                              ['hallo'], '@ARGV holds the arguments of the command');
 
         is($app->execute_return, undef, 'execute_return stays undef');
 
