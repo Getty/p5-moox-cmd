@@ -11,7 +11,6 @@ requires 'Params::Util',   '0.37';
 requires 'Regexp::Common', '2011121001';
 requires 'Scalar::Util';
 requires 'Test::More';
-requires 'Text::ParseWords';
 requires 'parent';
 recommends 'MooX::ConfigFromFile', '0.008';
 recommends 'Text::Abbrev';

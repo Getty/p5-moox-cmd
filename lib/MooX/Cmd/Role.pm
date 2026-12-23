@@ -9,7 +9,6 @@ use Moo::Role;
 use Carp;
 use Module::Runtime qw/ use_module /;
 use Regexp::Common;
-use Text::ParseWords 'shellwords';
 use Module::Pluggable::Object;
 
 use List::MoreUtils qw/first_index first_result/;
@@ -255,7 +254,7 @@ sub _initialize_from_cmd
 {
     my ($class, %params) = @_;
 
-    my @args = shellwords(join ' ', map { quotemeta } @ARGV);
+    my @args = @ARGV;
 
     my (@used_args, $cmd, $cmd_name, $cmd_name_index);
 
