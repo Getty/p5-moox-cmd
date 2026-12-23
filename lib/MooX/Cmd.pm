@@ -197,15 +197,14 @@ the class name followed by C<::Cmd>.
 
 Whether the constructor runs the command. Default C<1>. The class of the
 selected command decides, so set C<0> in every command class that must not
-run by itself; a command class without C<use MooX::Cmd> follows the setting
-of its parent. Then run it yourself:
+run by itself; a plain command class, with neither C<use MooX::Cmd> nor
+L<MooX::Cmd::Role>, follows the setting of its parent. Then run it yourself:
 
   my $app = MyApp->new_with_cmd;
   $app->command_chain_end->execute(\@ARGV, $app->command_chain);
 
 When a subcommand is selected which did not run, C<execute_return> of the
-application is an empty ArrayRef, or C<undef> for a command class without
-C<use MooX::Cmd>.
+application is an empty ArrayRef, or C<undef> for a plain command class.
 
 =item C<execute_method_name>
 
