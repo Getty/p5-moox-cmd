@@ -1,0 +1,20 @@
+---
+class: standard
+created: 2026-12-22T18:46:12Z
+id: 15
+priority: low
+status: backlog
+tags:
+- bug
+- design
+title: Smaller surprises in the command parser and the tester
+updated: 2026-12-24T09:00:23Z
+---
+
+Found while writing the docs, 2026-12-22, not reproduced by the hub:
+- an option value that equals a command name is taken for the command (--file greet)
+- with MooX::Options, $args still contains the option words of the running command
+- in MooX::Cmd::Tester exit 0 counts as an error, so test_cmd_ok fails
+Changing any of these can break existing applications: decide per item whether it is a bug or documented behaviour.
+
+Checked 2026-12-24: $args with the option words and exit 0 as an error in the tester are documented, recommendation: keep both. --file greet is taken for the command; the POD now names --file=greet. Changing the parser is still open.
