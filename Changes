@@ -3,6 +3,9 @@ Revision history for MooX-Cmd
 {{$NEXT}}
   - A plain command class below a parent with another execute_method_name needs
     only that method; new_with_cmd no longer dies because it has no execute.
+  - Where the method name of such a class cannot be had from its parent, the
+    error names the parent class and says how to set the name, instead of only
+    a missing execute or an error from inside the builder.
   - MooX::Cmd::Tester fills execute_rv for a command which ran from
     new_with_cmd under a renamed execute_return_method_name.
   - MooX::Cmd::Tester runs a plain command class (neither MooX::Cmd nor

@@ -9,7 +9,9 @@ use MooX::Cmd::Tester;    # before the application, to catch its exit
 use FindBin qw($Bin);
 use lib "$Bin/lib";
 
+use DefaultNameApp;
 use GoApp;
+use ObjectNameApp;
 use ResultApp;
 use StdApp;
 
@@ -59,6 +61,32 @@ subtest 'a plain command class without execute stops before the application is b
     my $app = eval { StdApp->new_with_cmd };
     like($@, qr/You need an 'execute' in StdApp::Cmd::noexecute/, 'the method which is missing');
     is($StdApp::BUILT, 0, 'the constructor of the application did not run');
+};
+
+subtest 'a name the class cannot be asked for says how to set it' => sub {
+    local @ARGV = ('onlygo');
+    ok(!eval { DefaultNameApp->new_with_cmd; 1 }, 'a name from an attribute default: dies');
+    like($@, qr/You need an 'execute' in DefaultNameApp::Cmd::onlygo/, 'the method looked for');
+    like($@, qr/DefaultNameApp.*use MooX::Cmd execute_method_name =>/, 'who was asked, and how to set it');
+
+    local @ARGV = ('onlygo');
+    ok(!eval { ObjectNameApp->new_with_cmd; 1 }, 'a builder which needs an object: dies');
+    like($@, qr/Can't ask ObjectNameApp for the execute method name of ObjectNameApp::Cmd::onlygo/,
+        'who was asked, and for what');
+    like($@, qr/use MooX::Cmd execute_method_name =>/, 'how to set it');
+};
+
+subtest 'the message names the method, and claims nothing about where it came from' => sub {
+    local @ARGV = ('noexecute');
+    ok(!eval { StdApp->new_with_cmd; 1 }, 'nothing renamed: dies');
+    like($@, qr/^You need an 'execute' in StdApp::Cmd::noexecute: add that method, or set another name in StdApp with /,
+        'nothing renamed: add the method or rename it');
+
+    local @ARGV = ('noexecute');
+    ok(!eval { StdApp->new_with_cmd(command_execute_method_name => 'run'); 1 }, 'a name from the caller: dies');
+    like($@, qr/^You need an 'run' in StdApp::Cmd::noexecute: add that method, or set another name in StdApp with /,
+        'a name from the caller: add the method or set another name');
+    unlike($@, qr/asked|constructed/, 'the class was not asked');
 };
 
 subtest 'test_cmd reads execute_rv through a wrapped execute_return' => sub {

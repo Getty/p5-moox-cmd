@@ -249,6 +249,22 @@ my $call_indirect_method = sub {
     return $m->($tgt, @args);
 };
 
+# the name of the parent, for a command class which has none of its own
+my $ask_for_method_name = sub {
+    my ($class, $cmd, $params) = @_;
+    my ($name, $error);
+    {
+        local $@ = q{};
+        eval { $name = $class->_build_command_execute_method_name($params); 1 } or $error = $@;
+    }
+    return $name unless defined $error;
+    croak($error) if ref $error;
+    chomp $error;
+    croak("Can't ask $class for the execute method name of $cmd before it is constructed: "
+          . "set it with 'use MooX::Cmd execute_method_name => ...', or with a "
+          . "_build_command_execute_method_name which works on the class. The builder died: $error");
+};
+
 ## no critic qw(ProhibitExcessComplexity)
 sub _initialize_from_cmd
 {
@@ -279,7 +295,10 @@ sub _initialize_from_cmd
         # the method of its parent; asked of the class, the parent does not exist yet
         if (!$cmd->can("_build_command_execute_method_name") && !$cmd->can($method))
         {
-            $method = $params{command_execute_method_name} || $class->_build_command_execute_method_name(\%params);
+            $method = $params{command_execute_method_name} || $ask_for_method_name->($class, $cmd, \%params);
+            $cmd->can($method)
+              or croak("You need an '$method' in $cmd: add that method, or set another name in $class "
+                  . "with 'use MooX::Cmd execute_method_name => ...'");
         }
         $required_method->($cmd, $method);
     }
