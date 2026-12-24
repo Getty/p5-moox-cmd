@@ -1,0 +1,22 @@
+---
+class: standard
+completed: 2026-12-24T18:09:01Z
+created: 2026-12-24T12:46:13Z
+id: 19
+priority: low
+started: 2026-12-24T15:45:47Z
+status: done
+title: Clear message when a parent's method name cannot be asked of the class
+updated: 2026-12-24T18:09:01Z
+---
+
+Follow-up of k17. A plain command class below a parent with a renamed execute method is checked before the parent is constructed, so the name is asked of the class.
+
+- The builder needs an object: the call dies with "Class::XSAccessor: invalid instance method invocant" instead of naming the missing method.
+- The name comes only from an attribute default: a class which has only the renamed method still dies with need an "execute".
+
+Both died before k17 too. Wanted: a message that names the class and the way to set the name.
+
+Uncommitted on main: clear messages for both cases (t/10, t/lib/{DefaultName,ObjectName}App). t + xt green. A command class whose OWN builder needs an object still dies raw (not in scope).
+
+Rework done, uncommitted: neutral message; tests for caller-given name and nothing renamed. t+xt 281 PASS.
