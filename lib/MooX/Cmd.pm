@@ -395,6 +395,10 @@ that command:
 
   $ ./MyApp.pl --argformyapp command --argformyappcmdcommand ...
 
+The command words are found before any option is parsed: an option value
+which equals the name of a subcommand, as in C<--file greet>, is read as that
+command. Writing C<--file=greet> avoids this.
+
 =head1 THANKS
 
 =over

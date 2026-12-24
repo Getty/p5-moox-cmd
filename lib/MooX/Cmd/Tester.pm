@@ -70,6 +70,14 @@ command line and captures the output, the return values and the exit code.
 It runs some tests of its own, which check that the class, the command name
 and the command chain fit the arguments.
 
+A command which C<new_with_cmd> did not run (see
+L<MooX::Cmd/execute_from_new>) is run by C<test_cmd>, a plain command class
+included. A command which cannot be run ends up in C<error>.
+
+For this the tester runs the end of the chain the way a script does with
+C<command_chain_end-E<gt>execute>. It cannot check whether your own script
+really makes that call.
+
 It returns an object with following attributes/accessors:
 
 =over
@@ -189,17 +197,22 @@ sub _run_with_capture
 
             unless ($execute_rv = $cmd->execute_return)
             {
-                my ($command_execute_from_new, $command_execute_method_name);
                 my $cce = $cmd->can("command_chain_end");
-                $cce                      and $cce                      = $cce->($cmd);
-                $cce                      and $command_execute_from_new = $cce->can("command_execute_from_new");
-                $command_execute_from_new and $command_execute_from_new = $command_execute_from_new->($cce);
-                $command_execute_from_new or $command_execute_method_name = $cce->can('command_execute_method_name');
-                $command_execute_method_name
-                  and $execute_rv =
-                  [$cce->can($command_execute_method_name->($cce))
-                      ->($cce, refaddr($cce) == refaddr($cmd) ? () : (\@ARGV, $cmd->command_chain))
-                  ];
+                $cce and $cce = $cce->($cmd);
+                if ($cce)
+                {
+                    # a plain command class has no say of its own: its parent
+                    # runs it, or not, as MooX::Cmd::Role does in new_with_cmd;
+                    # what did not run there is run like a script would do it
+                    my $owner = $cce->can("command_execute_from_new") ? $cce : $cmd->command_chain->[-2];
+                    unless ($owner->command_execute_from_new)
+                    {
+                        my $name_of = $cce->can("command_execute_method_name");
+                        my $method  = $name_of ? $name_of->($cce) : $owner->command_execute_method_name;
+                        $execute_rv =
+                          [$cce->$method(refaddr($cce) == refaddr($cmd) ? () : (\@ARGV, $cmd->command_chain))];
+                    }
+                }
             }
             1;
         } or $error = 1;

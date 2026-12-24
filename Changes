@@ -1,6 +1,10 @@
 Revision history for MooX-Cmd
 
 {{$NEXT}}
+  - MooX::Cmd::Tester runs a plain command class (neither MooX::Cmd nor
+    MooX::Cmd::Role) which did not run from new_with_cmd, instead of reporting
+    success without running it. execute_rv holds its return value, and its
+    output and errors show up in the result.
 
 1.002     2026-12-23 20:04:54Z
   - new_with_cmd no longer dies when the selected command class sets
