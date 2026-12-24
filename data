@@ -1,0 +1,24 @@
+{"action":"handoff","agent":"moox-k13","detail":"review","task_id":14,"ts":"2026-12-23T03:00:15Z"}
+{"action":"move","agent":"moox-k13","detail":"in-progress","task_id":13,"ts":"2026-12-23T03:23:58Z"}
+{"action":"handoff","agent":"moox-k13","detail":"review","task_id":13,"ts":"2026-12-23T03:25:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":16,"ts":"2026-12-23T03:25:06Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":13,"ts":"2026-12-23T03:25:42Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":14,"ts":"2026-12-23T03:25:48Z"}
+{"action":"move","agent":"moox-cmd-worker","detail":"in-progress","task_id":16,"ts":"2026-12-24T08:51:31Z"}
+{"action":"handoff","agent":"moox-cmd-worker","detail":"review","task_id":16,"ts":"2026-12-24T08:54:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":17,"ts":"2026-12-24T08:59:31Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":18,"ts":"2026-12-24T08:59:37Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":16,"ts":"2026-12-24T09:00:17Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"backlog","task_id":15,"ts":"2026-12-24T09:00:23Z"}
+{"action":"move","agent":"fleet-worker","detail":"review","task_id":17,"ts":"2026-12-24T11:11:26Z"}
+{"action":"edit","agent":"fleet-worker","detail":"review","task_id":17,"ts":"2026-12-24T11:11:32Z"}
+{"action":"move","agent":"fleet-worker","detail":"review","task_id":18,"ts":"2026-12-24T11:11:38Z"}
+{"action":"edit","agent":"fleet-worker","detail":"review","task_id":18,"ts":"2026-12-24T11:11:44Z"}
+{"action":"move","agent":"fleet-worker","detail":"done","task_id":17,"ts":"2026-12-24T12:45:59Z"}
+{"action":"move","agent":"fleet-worker","detail":"done","task_id":18,"ts":"2026-12-24T12:46:07Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":19,"ts":"2026-12-24T12:46:13Z"}
+{"action":"move","agent":"worker-kleinkarten-2","detail":"in-progress","task_id":19,"ts":"2026-12-24T15:45:47Z"}
+{"action":"handoff","agent":"worker-kleinkarten-2","detail":"review","task_id":19,"ts":"2026-12-24T15:46:43Z"}
+{"action":"move","agent":"worker-kleinkarten-2","detail":"in-progress","task_id":19,"ts":"2026-12-24T17:55:27Z"}
+{"action":"handoff","agent":"worker-kleinkarten-2","detail":"review","task_id":19,"ts":"2026-12-24T17:55:34Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":19,"ts":"2026-12-24T18:09:01Z"}
