@@ -1,0 +1,17 @@
+---
+class: standard
+completed: 2026-12-24T09:00:17Z
+created: 2026-12-23T03:25:06Z
+id: 16
+priority: low
+started: 2026-12-24T08:51:31Z
+status: done
+tags:
+- bug
+title: test_cmd does not run a plain command class which did not run from the constructor
+updated: 2026-12-24T09:00:17Z
+---
+
+MooX::Cmd::Tester (the execute_return fallback in _run_with_capture): a command class without command_execute_from_new / command_execute_method_name (a plain class, neither MooX::Cmd nor the role) which did not run from new_with_cmd is not run by test_cmd either. It returns no error and execute_rv undef, so test_cmd_ok passes for a command that never ran.
+
+Fixed uncommitted on main: the tester runs a plain command class which new_with_cmd did not run; tests red before, suite green. Review point: two assertions in t/03-params.t expected execute_rv undef (they pinned the bug) and now expect the run.
