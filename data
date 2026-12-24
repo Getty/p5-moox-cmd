@@ -1,0 +1,20 @@
+---
+claimed_at: 2026-12-24T12:45:59Z
+claimed_by: fleet-worker
+class: standard
+completed: 2026-12-24T12:45:59Z
+created: 2026-12-24T08:59:31Z
+id: 17
+priority: low
+started: 2026-12-24T11:11:26Z
+status: done
+tags:
+- bug
+title: A plain command below a parent with execute_method_name must have execute,
+  although the other method is called
+updated: 2026-12-24T12:45:59Z
+---
+
+Role.pm (276-277 against 324): a plain class below a parent with execute_method_name => "go" that has only go dies with "You need an execute in ...". The method that would be called is go. Check for the method that is called.
+
+2026-12-24 11:11 Done, uncommitted. t/10-method-names.t (red before), suite green. Report: perl-developer docs/abbau-2026-12-24/report-folgekarten.md
