@@ -1,0 +1,19 @@
+---
+claimed_at: 2026-12-24T12:46:07Z
+claimed_by: fleet-worker
+class: standard
+completed: 2026-12-24T12:46:07Z
+created: 2026-12-24T08:59:37Z
+id: 18
+priority: low
+started: 2026-12-24T11:11:38Z
+status: done
+tags:
+- bug
+title: 'test_cmd: execute_rv is undef with a renamed execute_return_method_name'
+updated: 2026-12-24T12:46:07Z
+---
+
+MooX::Cmd::Tester (around 194) reads execute_return by its default name. With a renamed execute_return_method_name and a command that ran from the constructor, execute_rv is undef although the command ran.
+
+2026-12-24 11:11 Done, uncommitted. t/10-method-names.t (red before), suite green. Report: perl-developer docs/abbau-2026-12-24/report-folgekarten.md
