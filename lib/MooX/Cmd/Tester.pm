@@ -195,7 +195,12 @@ sub _run_with_capture
             ok(scalar @{$cmd->command_chain} <= 1 + scalar @$argv, "\$#argv vs. command chain length testing $test_ident");
             @$argv and ok($cmd->command_chain_end == $cmd->command_chain->[-1], "command_chain_end ok");
 
-            unless ($execute_rv = $cmd->execute_return)
+            # under a renamed execute_return_method_name the return value is not
+            # what execute_return reads
+            my $rv_name = $cmd->can("command_execute_return_method_name");
+            $rv_name &&= $rv_name->($cmd);
+            my $renamed = $rv_name && $rv_name ne 'execute_return';
+            unless ($execute_rv = $renamed ? $cmd->{$rv_name} : $cmd->execute_return)
             {
                 my $cce = $cmd->can("command_chain_end");
                 $cce and $cce = $cce->($cmd);

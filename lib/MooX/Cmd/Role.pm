@@ -274,7 +274,14 @@ sub _initialize_from_cmd
           $call_optional_method->($cmd, "_build_command_execute_method_name", \%cmd_create_params);
         defined $cmd_create_params{command_execute_method_name}
           or $cmd_create_params{command_execute_method_name} = "execute";
-        $required_method->($cmd, $cmd_create_params{command_execute_method_name});
+        my $method = $cmd_create_params{command_execute_method_name};
+        # a class which has no say of its own and no execute either runs under
+        # the method of its parent; asked of the class, the parent does not exist yet
+        if (!$cmd->can("_build_command_execute_method_name") && !$cmd->can($method))
+        {
+            $method = $params{command_execute_method_name} || $class->_build_command_execute_method_name(\%params);
+        }
+        $required_method->($cmd, $method);
     }
     else
     {
