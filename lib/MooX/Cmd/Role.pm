@@ -126,7 +126,9 @@ has 'command_commands' => (is => "lazy");
 sub _build_command_commands
 {
     my ($class, $params) = @_;
-    defined $params->{command_base} or $params->{command_base} = $class->_build_command_base($params);
+    # called on the class by the constructor, on the object by the lazy attribute
+    defined $params->{command_base}
+      or $params->{command_base} = blessed $class ? $class->command_base : $class->_build_command_base($params);
     my $base = $params->{command_base};
 
     # I have no clue why 'only' and 'except' seems to not fulfill what I need or are bugged in M::P - Getty
@@ -153,7 +155,7 @@ STRING package below which subcommands are searched, default C<CLASS::Cmd>
 
 has command_base => (is => "lazy");
 
-sub _build_command_base { $_[0] . '::Cmd'; }
+sub _build_command_base { (blessed $_[0] || $_[0]) . '::Cmd'; }
 
 =attr command_execute_method_name
 
@@ -282,6 +284,7 @@ sub _initialize_from_cmd
     {
         @used_args = splice @args, 0, $cmd_name_index;
         shift @args;    # be careful about relics
+        defined $params{command_base} or $params{command_base} = $class->_build_command_base(\%params);
         $cmd_name = _mkcommand($cmd, $params{command_base});
 
         use_module($cmd);
@@ -347,8 +350,10 @@ sub _initialize_from_cmd
             push @{$self->command_chain}, $cmd_plugin;
 
             my $cemn     = $cmd_plugin->can("command_execute_method_name");
-            my $exec_fun = $cemn ? $cemn->() : $self->command_execute_method_name();
-            $self->command_execute_from_new
+            my $exec_fun = $cemn ? $cemn->($cmd_plugin) : $self->command_execute_method_name();
+            # a plain class follows its parent, a class with the role decides itself
+            my $decider = $cmd_plugin->can("command_execute_from_new") ? $cmd_plugin : $self;
+            $decider->command_execute_from_new
               and $self->{$self->command_execute_return_method_name} =
               [$call_required_method->($cmd_plugin, $exec_fun, \@ARGV, $self->command_chain)];
         }

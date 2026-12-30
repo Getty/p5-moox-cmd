@@ -1,6 +1,13 @@
 Revision history for MooX-Cmd
 
 {{$NEXT}}
+  - command_base and command_commands of an object made with new hold the
+    package below the class and the commands found there.
+  - new_with_cmd accepts command_commands without command_base: command_name is
+    the name of the command below the default base, without a warning.
+  - A command class which composes MooX::Cmd::Role but has no method named by
+    its command_creation_method_name no longer dies. It runs from new_with_cmd
+    if its own command_execute_from_new is true.
   - A plain command class below a parent with another execute_method_name needs
     only that method; new_with_cmd no longer dies because it has no execute.
   - Where the method name of such a class cannot be had from its parent, the
