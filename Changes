@@ -1,6 +1,6 @@
 Revision history for MooX-Cmd
 
-{{$NEXT}}
+1.003     2026-12-30 21:55:09Z
   - command_base and command_commands of an object made with new hold the
     package below the class and the commands found there.
   - new_with_cmd accepts command_commands without command_base: command_name is
