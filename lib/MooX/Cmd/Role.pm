@@ -2,7 +2,7 @@ package MooX::Cmd::Role;
 # ABSTRACT: The role behind MooX::Cmd commands
 use strict;
 use warnings;
-our $VERSION = '1.003';
+our $VERSION = '1.004';
 
 use Moo::Role;
 

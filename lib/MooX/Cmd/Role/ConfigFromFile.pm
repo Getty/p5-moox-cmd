@@ -2,7 +2,7 @@ package MooX::Cmd::Role::ConfigFromFile;
 # ABSTRACT: MooX::ConfigFromFile support role for MooX::Cmd
 use strict;
 use warnings;
-our $VERSION = '1.003';
+our $VERSION = '1.004';
 
 use Moo::Role;
 
