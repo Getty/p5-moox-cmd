@@ -1,17 +1,25 @@
 # MooX::Cmd
 
-Turn a tree of [Moo](https://metacpan.org/pod/Moo) classes into a command line application with nested subcommands.
+**Your package tree is your command line.** Turn [Moo](https://metacpan.org/pod/Moo) classes into an application with
+nested subcommands: no dispatch table, no registration, one class per command.
 
 [![CPAN version](https://img.shields.io/cpan/v/MooX-Cmd.svg)](https://metacpan.org/pod/MooX::Cmd)
 [![CI](https://github.com/Getty/p5-moox-cmd/actions/workflows/ci.yml/badge.svg)](https://github.com/Getty/p5-moox-cmd/actions/workflows/ci.yml)
 [![License](https://img.shields.io/cpan/l/MooX-Cmd.svg)](https://dev.perl.org/licenses/)
+[![Perl 5.12+](https://img.shields.io/badge/perl-5.12%2B-blue.svg)](https://www.perl.org/)
 
-- Nested subcommands, discovered from your package names
-- Every parent command object is reachable from the running one
-- Per-command options with MooX::Options
-- Per-command config files with MooX::ConfigFromFile
-- Abbreviated commands: `myapp gr` for `myapp greet`
-- A test helper that captures output, return values and exit code
+| You write | You get |
+|---|---|
+| `package MyApp::Cmd::greet` | `myapp greet` |
+| `package MyApp::Cmd::greet::Cmd::twice` | `myapp greet twice` |
+| `use MooX::Options` | [options for each command](#options) |
+| `use MooX::Cmd with_config_from_file => 1` | [config files for each command](#config-files) |
+| `use MooX::Cmd with_abbrev_cmds => 1` | [`myapp gr` for `myapp greet`](#abbreviated-commands) |
+| `use MooX::Cmd::Tester` | [tests for output, return value and exit code](#testing) |
+
+```
+cpanm MooX::Cmd
+```
 
 ## Quick start
 
@@ -89,10 +97,24 @@ Hello, World!
 
 ## How it works
 
+`myapp greet twice World` walks down the tree, creates an object for every command on the way and runs the last one:
+
+```mermaid
+flowchart LR
+  A["MyApp<br/>$chain->[0]"] -->|greet| B["MyApp::Cmd::greet<br/>$chain->[1]"]
+  B -->|twice| C["MyApp::Cmd::greet::Cmd::twice<br/>$self, runs execute"]
+```
+
 - The package name is the command name: `MyApp::Cmd::greet` is `greet`, lowercased.
 - Every class along the path is instantiated, only the deepest command runs `execute`.
 - `$args` holds the remaining arguments, `$chain` the objects from the application to `$self`.
 - What `execute` returns is kept as an array reference in the application's `execute_return`.
+
+Two things to know:
+
+- A word that is no command is an argument: `myapp grete World` runs `MyApp` itself, with `grete` and `World` in `$args`.
+- Command words are found before options are parsed. If an option value could be a command name, write `--file=greet`
+  instead of `--file greet`.
 
 ## Options
 
@@ -133,6 +155,7 @@ Moin, World!
 ## Abbreviated commands
 
 Any unambiguous prefix of a class's subcommands works (uses [Text::Abbrev](https://metacpan.org/pod/Text::Abbrev)).
+Set it in every class whose subcommands may be abbreviated.
 
 ```perl
 # lib/MyApp.pm
@@ -143,6 +166,23 @@ use MooX::Cmd with_abbrev_cmds => 1;
 $ perl bin/myapp gr World
 Hello, World!
 ```
+
+## Import options
+
+All of them go on the `use MooX::Cmd` line and apply to that class only.
+
+| Option | Default | Purpose |
+|---|---|---|
+| `base` | `CLASS::Cmd` | package below which subcommands are searched |
+| `execute_method_name` | `execute` | method that runs the command |
+| `execute_return_method_name` | `execute_return` | where its return value is kept |
+| `execute_from_new` | `1` | whether the constructor runs the command |
+| `creation_method_name` | `new_with_cmd` | name of the constructor |
+| `creation_chain_methods` | `['new_with_options', 'new']` | constructors to try, in order |
+| `with_config_from_file` | off | read [config files](#config-files) |
+| `with_abbrev_cmds` | off | allow [abbreviated commands](#abbreviated-commands) |
+
+The [documentation](https://metacpan.org/pod/MooX::Cmd#Import-Options) has the details.
 
 ## Testing
 
@@ -164,13 +204,15 @@ is( $rv->exit_code, 0, 'success' );
 done_testing;
 ```
 
-## Install
+## Requirements
 
-```
-cpanm MooX::Cmd
-```
+Perl 5.12 or newer. Install these only for the feature you use:
 
-Needs Perl 5.12. The optional features also need `MooX::Options`, `MooX::ConfigFromFile` or `Text::Abbrev`.
+| Feature | Module |
+|---|---|
+| Options | `MooX::Options` |
+| Config files | `MooX::ConfigFromFile` |
+| Abbreviated commands | `Text::Abbrev` (comes with Perl) |
 
 ## Documentation
 
