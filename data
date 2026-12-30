@@ -1,0 +1,28 @@
+---
+claimed_at: 2026-12-30T20:24:10Z
+claimed_by: p5-moox-cmd
+class: standard
+completed: 2026-12-30T20:24:04Z
+created: 2026-12-30T19:42:24Z
+id: 20
+priority: high
+started: 2026-12-30T19:57:55Z
+status: done
+tags:
+- deps
+- windows
+title: Test dependency on MooX::ConfigFromFile blocks installs on Windows
+updated: 2026-12-30T20:24:10Z
+---
+
+Reported from a Windows machine with Strawberry Perl: updating App::karr to 0.700 stopped because two test files of MooX::ConfigFromFile 0.009 failed. App::karr requires MooX::Cmd 1.002, and MooX::Cmd has MooX::ConfigFromFile in "on test" as requires, so every installer with tests enabled must build and pass it.
+
+CPAN Testers has 8 MSWin32 FAILs for MooX-ConfigFromFile 0.009 beside many PASSes. The latest, d6f6ed6d-75ad-1014-8029-dc73adc52798 (perl 5.42.3, 2026-11-25), was sent while installing MooX-Cmd-1.001: t/01-moo.t and t/02-moose.t die after 148 tests in t/testmxopt.pm with "a is missing". Root cause there is open; upstream last released it in 2018.
+
+Proposal: in cpanfile "on test", turn requires MooX::ConfigFromFile into recommends (it already is one at runtime). t/04 and t/06 skip with a reason when it is missing. Checked on the current tree with the module hidden: 11 files, 221 tests, PASS, those two skipped. This partly takes back the decision of k4 / f14a1ca, so keep the module installed where the full coverage is wanted (development, CI).
+
+Needs a MooX::Cmd release; afterwards App::karr raises its MooX::Cmd pin.
+
+MooX::ConfigFromFile: test requires -> recommends, plus requires under develop; Changes and CLAUDE.md follow. Checked: t/ with the module 271 tests PASS, without it 221 PASS (t/04 and t/06 skip), xt/ PASS with 5 skipped files, dzil build ok, META.json has it only as recommends for test. Not committed: cpanfile, Changes, CLAUDE.md are ready for moox-cmd-release-manager.
+
+2026-12-30 20:24 Committed as b9e6053 (not pushed, not released). Still needs a MooX::Cmd release; cpanfile perltidy follows in k22.
