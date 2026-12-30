@@ -1,0 +1,28 @@
+---
+claimed_at: 2026-12-30T20:34:16Z
+claimed_by: moox-cmd-release-manager
+class: standard
+completed: 2026-12-30T20:34:10Z
+created: 2026-12-30T20:23:27Z
+id: 21
+priority: high
+started: 2026-12-30T20:24:38Z
+status: done
+tags:
+- bug
+- role
+title: command_base, command_commands and a role class without its constructor misbehave
+updated: 2026-12-30T20:34:16Z
+---
+
+Reproduced 2026-12-30 on 6e311a7, all in lib/MooX/Cmd/Role.pm:
+1. MyApp->new->command_base returns "MyApp=HASH(0x...)::Cmd": the default builder concatenates the object, not its class. command_commands of an object made with new is therefore empty.
+2. new_with_cmd(command_commands => {greet => "MyApp::Cmd::greet"}) without command_base: warning "uninitialized $base", and command_name is "myapp::cmd::greet" instead of "greet".
+3. A selected class which composes MooX::Cmd::Role but whose command_creation_method_name names no method: dies with "Can't call method _build_command_execute_method_name on unblessed reference", because the accessor is called without its object ($cemn->()).
+Done: a regression test for each, Changes entries.
+
+2026-12-30 20:27 Fixed in lib/MooX/Cmd/Role.pm, regression test t/11-role-defaults.t was red first. Decision for case 3: the selected class composes the role, so its own command_execute_from_new decides (as MooX::Cmd's POD says), not its parent's; the role's default is 0, so such a class runs from the constructor only when it says so. A plain class still follows its parent.
+
+2026-12-30 20:31 Done, uncommitted. lib/MooX/Cmd/Role.pm: command_base builder uses the class of an object; command_commands of an object uses its command_base; new_with_cmd fills command_base when only command_commands is given; accessor called on the command, whose own execute_from_new decides. Test: t/11-role-defaults.t (new, git add -N). Three Changes entries. t/, xt/, dzil build, podchecker green; xt/spelling.t skips (no spellchecker). Also found: a mapping to a package outside command_base gives the lowercased package as command_name, not the key; the named arguments of new_with_cmd are not handed to a role class without its creation method, as for a plain class.
+
+2026-12-30 20:34 Committed as 78e6358 (not pushed).
