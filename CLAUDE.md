@@ -67,7 +67,8 @@ edges.
 ## State of the code
 
 - `prove -lr t/` runs ten files; the tests of the optional
-  roles run because `MooX::ConfigFromFile` and `Text::Abbrev` are test requirements.
+  roles need `MooX::ConfigFromFile` (required for develop, only recommended for tests:
+  t/04 and t/06 skip without it) and `Text::Abbrev` (a test requirement).
 - `LICENSE` is tracked and `dist.ini` carries `copyright_year`, so `dzil build` runs.
 - Every module under `lib/` carries `our $VERSION` after `use strict; use warnings;`.
 - The skills under `.claude/skills/` are installed by skilletor; `moox-cmd-core` is the

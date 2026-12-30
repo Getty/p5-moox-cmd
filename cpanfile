@@ -17,13 +17,16 @@ recommends 'Text::Abbrev';
 
 on test => sub {
     requires 'FindBin';
-    requires 'MooX::ConfigFromFile', '0.008';
+    # Not required: its own tests fail on some Windows machines, and that stopped
+    # the install of everything depending on MooX::Cmd. t/04 and t/06 skip without it.
+    recommends 'MooX::ConfigFromFile', '0.008';
     recommends 'MooX::Options', '4.100';
     requires 'Test::More', '0.98';
     requires 'Text::Abbrev';
 };
 
 on develop => sub {
+    requires 'MooX::ConfigFromFile', '0.008';
     requires 'Test::CPAN::Changes';
     requires 'Test::Kwalitee';
     requires 'Test::Perl::Critic';
