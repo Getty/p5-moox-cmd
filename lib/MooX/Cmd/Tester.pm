@@ -41,7 +41,8 @@ BEGIN
 
   done_testing;
 
-C<MyApp> is the application of the L<MooX::Cmd/SYNOPSIS>.
+C<MyApp> is the application of the L<MooX::Cmd/SYNOPSIS>, saved as
+F<lib/MyApp.pm> with C<1;> in place of the last two lines.
 
 =description
 
@@ -50,6 +51,35 @@ MooX::Cmd::Tester takes the same approach as L<App::Cmd::Tester> to ease
 writing tests for them: the application runs inside the test process, and
 C<exit> in code compiled after this module is loaded ends the command
 instead of the test.
+
+=head2 Testing a command which fails
+
+Use L</test_cmd>, which does not count an error as a failed test. For this
+command, which dies without a file name and exits with 3 without the file:
+
+  package MyApp::Cmd::Check;
+  use Moo;
+  use MooX::Cmd;
+
+  sub execute {
+    my ( $self, $args_ref ) = @_;
+    die "Which file?\n" unless @$args_ref;
+    exit 3 unless -e $args_ref->[0];
+  }
+
+the test reads:
+
+  my $rv = test_cmd( MyApp => ['check'] );
+  is( $rv->error, "Which file?\n", 'needs a file name' );
+  isnt( $rv->exit_code, 0, 'which is a failure' );
+
+  $rv = test_cmd( MyApp => [qw( check missing.txt )] );
+  is( $rv->exit_code, 3, 'exits with 3 if the file is missing' );
+
+After C<exit>, C<error> holds an object of the class
+C<MooX::Cmd::Tester::Exited>, also for C<exit 0>.
+
+=head1 FUNCTIONS
 
 =method result_class
 
@@ -68,7 +98,8 @@ test_cmd invokes the app with the given argv as if it was called from the
 command line and captures the output, the return values and the exit code.
 
 It runs some tests of its own, which check that the class, the command name
-and the command chain fit the arguments.
+and the command chain fit the arguments. They count as tests of your file, so end
+it with C<done_testing> instead of planning a number.
 
 A command which C<new_with_cmd> did not run (see
 L<MooX::Cmd/execute_from_new>) is run by C<test_cmd>, a plain command class
@@ -84,7 +115,8 @@ It returns an object with following attributes/accessors:
 
 =item app - Name of package of App
 
-=item cmd - The application object; its L<MooX::Cmd::Role/command_chain> holds the commands
+=item cmd - The application object; its L<MooX::Cmd::Role/command_chain> holds the
+commands. C<undef> if C<new_with_cmd> died or the command called C<exit> in it
 
 =item stdout - Content of stdout
 
@@ -94,7 +126,7 @@ It returns an object with following attributes/accessors:
 
 =item error - the exception thrown by running the application (if any)
 
-=item execute_rv - return values from execute
+=item execute_rv - ARRAY-REF of the return values from execute
 
 =item exit_code - the code passed to C<exit>, 0 on success, on an error C<$!> if
 set and -1 otherwise
@@ -140,7 +172,7 @@ sub test_cmd_ok
     my $rv = test_cmd(@_);
 
     my $test_ident = $rv->app . " => [ " . join(" ", @{$_[1]}) . " ]";
-    ok(!$rv->error, "Everythink ok running cmd $test_ident") or diag($rv->error);
+    ok(!$rv->error, "Everything ok running cmd $test_ident") or diag($rv->error);
     # no error and cmd means, we're reasonable successful so far
     $rv
       and not $rv->error

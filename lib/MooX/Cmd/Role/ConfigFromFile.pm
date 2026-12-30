@@ -6,27 +6,73 @@ our $VERSION = '1.003';
 
 use Moo::Role;
 
-=description
+=synopsis
 
-Extends the config prefixes of L<MooX::ConfigFromFile::Role> with the
-command names of the chain, so that each command can have its own
-configuration file.
+F<bin/myapp>:
 
-Enable via L<MooX::Cmd>:
-
+  #!/usr/bin/env perl
   package MyApp;
   use Moo;
   use MooX::Cmd with_config_from_file => 1;
 
-This composes both L<MooX::ConfigFromFile::Role> and this role into that
-class; say it in every class that reads a config file. For a script called
-C<myapp>, the class C<MyApp> reads files like F<myapp.json>, and the command
-C<greet> reads F<myapp.json> and F<myapp-greet.json>, for example from the
-F<etc> directory next to the directory of the script.
+  has greeting => ( is => 'ro', default => 'Hello' );
+
+  sub execute { print "Try: myapp greet\n" }
+
+  package MyApp::Cmd::Greet;
+  use Moo;
+  use MooX::Cmd with_config_from_file => 1;
+
+  has name => ( is => 'ro', default => 'nobody' );
+
+  sub execute {
+    my ( $self, $args_ref, $chain_ref ) = @_;
+    print $chain_ref->[0]->greeting, ', ', $self->name, "!\n";
+  }
+
+  package main;
+  MyApp->new_with_cmd;
+
+F<etc/myapp.json>:
+
+  { "greeting": "Moin" }
+
+F<etc/myapp-greet.json>:
+
+  { "name": "World" }
+
+On the command line:
+
+  $ perl bin/myapp greet
+  Moin, World!
+
+=description
+
+Extends the config prefixes of L<MooX::ConfigFromFile::Role> with the
+command names of the chain, so that each command can have its own
+configuration file. It needs L<MooX::ConfigFromFile>.
+
+The option C<with_config_from_file> composes both L<MooX::ConfigFromFile::Role>
+and this role into the class; say it in every class that reads a config file.
+
+The keys in a file are the names of attributes. The file names start with the
+name of the script, followed by the command words. For a script called C<myapp>:
+
+  myapp               myapp.json
+  myapp greet         myapp.json, myapp-greet.json
+  myapp greet twice   myapp.json, myapp-greet.json, myapp-greet-twice.json
+
+If several files in one directory set the same attribute, the shorter file name
+wins: F<myapp.json> overrides F<myapp-greet.json>. Arguments of the constructor
+override all files.
+
+The files are found, for example, in the F<etc> directory next to the directory
+of the script. See L<MooX::File::ConfigDir> for the other directories and
+L<Config::Any> for the other formats.
 
 =seealso
 
-L<MooX::ConfigFromFile>
+L<MooX::Cmd>, L<MooX::ConfigFromFile>
 
 =cut
 

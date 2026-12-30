@@ -8,6 +8,10 @@ Revision history for MooX-Cmd
   - A command class which composes MooX::Cmd::Role but has no method named by
     its command_creation_method_name no longer dies. It runs from new_with_cmd
     if its own command_execute_from_new is true.
+  - Regexp::Common is no longer required.
+  - Documentation: file layout, how command words are found, testing of failing
+    commands, defaults and builders of all attributes, and runnable examples
+    for the optional roles.
   - A plain command class below a parent with another execute_method_name needs
     only that method; new_with_cmd no longer dies because it has no execute.
   - Where the method name of such a class cannot be had from its parent, the

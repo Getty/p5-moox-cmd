@@ -43,7 +43,7 @@ subtest 'the method is checked when the command is not run by new_with_cmd' => s
     is_deeply($executed, [], 'nothing ran');
 
     ($app, $error) = run_app('onlyexecute', command_execute_from_new => 0);
-    is($error, '', 'only execute: still accepted, for a script which calls it itself');
+    is($error,                           '',        'only execute: still accepted, for a script which calls it itself');
     is($app->command_chain_end->execute, 'execute', 'and can call it');
 };
 
@@ -56,7 +56,7 @@ subtest 'a plain command class without the method' => sub {
 };
 
 subtest 'a plain command class without execute stops before the application is built' => sub {
-    local @ARGV = ('noexecute');
+    local @ARGV          = ('noexecute');
     local $StdApp::BUILT = 0;
     my $app = eval { StdApp->new_with_cmd };
     like($@, qr/You need an 'execute' in StdApp::Cmd::noexecute/, 'the method which is missing');
@@ -79,13 +79,19 @@ subtest 'a name the class cannot be asked for says how to set it' => sub {
 subtest 'the message names the method, and claims nothing about where it came from' => sub {
     local @ARGV = ('noexecute');
     ok(!eval { StdApp->new_with_cmd; 1 }, 'nothing renamed: dies');
-    like($@, qr/^You need an 'execute' in StdApp::Cmd::noexecute: add that method, or set another name in StdApp with /,
-        'nothing renamed: add the method or rename it');
+    like(
+        $@,
+        qr/^You need an 'execute' in StdApp::Cmd::noexecute: add that method, or set another name in StdApp with /,
+        'nothing renamed: add the method or rename it'
+    );
 
     local @ARGV = ('noexecute');
     ok(!eval { StdApp->new_with_cmd(command_execute_method_name => 'run'); 1 }, 'a name from the caller: dies');
-    like($@, qr/^You need an 'run' in StdApp::Cmd::noexecute: add that method, or set another name in StdApp with /,
-        'a name from the caller: add the method or set another name');
+    like(
+        $@,
+        qr/^You need an 'run' in StdApp::Cmd::noexecute: add that method, or set another name in StdApp with /,
+        'a name from the caller: add the method or set another name'
+    );
     unlike($@, qr/asked|constructed/, 'the class was not asked');
 };
 
