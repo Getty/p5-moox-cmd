@@ -1,0 +1,27 @@
+---
+claimed_at: 2026-12-30T20:34:31Z
+claimed_by: moox-cmd-release-manager
+class: standard
+completed: 2026-12-30T20:34:25Z
+created: 2026-12-30T20:23:33Z
+id: 22
+priority: high
+started: 2026-12-30T20:24:44Z
+status: done
+tags:
+- ci
+- deps
+- docs
+title: 'Author tests fail on CI: four files are not tidy; drop unused Regexp::Common'
+updated: 2026-12-30T20:34:31Z
+---
+
+CI on main is red for the last two pushes. 71ff7c4 failed in xt/perltidy.t; 6e311a7 failed earlier, at the install of dependencies (cpanm could not fetch Class-XSAccessor-1.24 and PPI-1.297 from CPAN, both transient). Locally the test skipped, because Test::PerlTidy is not installed.
+Untidy with Perl::Tidy 20260826: cpanfile, lib/MooX/Cmd/Role.pm, t/10-method-names.t, t/lib/ObjectNameApp.pm.
+Also: Regexp::Common is loaded in MooX::Cmd::Role and required in cpanfile, but nothing uses it: drop both. Unused variable $execute_return_method_name in MooX::Cmd::import; duplicate entry in @private_init_params; test name typo "Everythink" in the tester.
+POD: revise and improve in all five modules.
+Done: xt/ green with all author modules installed.
+
+2026-12-30 20:31 Done, uncommitted. Regexp::Common dropped (Role.pm, cpanfile, release-manager agent); unused variable, duplicate init param and typo fixed; four files tidy; SKILL.md and CLAUDE.md say twelve test files; POD of all five modules revised, all examples extracted from the POD and run. xt/ green with all author modules except xt/spelling.t, which skips (no spellchecker). Also found: command_creation_method_name is missing from @private_init_params (kept, noted in SKILL.md as rough edge); the release-manager agent still lists MooX::ConfigFromFile as a test requirement, since k20 it is only recommended; myapp.json overrides myapp-greet.json, documented as it is.
+
+2026-12-30 20:34 Committed as d9f7421; the README rewrite is c8a4c43 (not pushed). CI result is still open until the push.
