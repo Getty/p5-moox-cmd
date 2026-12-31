@@ -1,0 +1,42 @@
+{"action":"handoff","agent":"moox-k13","detail":"review","task_id":14,"ts":"2026-12-23T03:00:15Z"}
+{"action":"move","agent":"moox-k13","detail":"in-progress","task_id":13,"ts":"2026-12-23T03:23:58Z"}
+{"action":"handoff","agent":"moox-k13","detail":"review","task_id":13,"ts":"2026-12-23T03:25:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":16,"ts":"2026-12-23T03:25:06Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":13,"ts":"2026-12-23T03:25:42Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":14,"ts":"2026-12-23T03:25:48Z"}
+{"action":"move","agent":"moox-cmd-worker","detail":"in-progress","task_id":16,"ts":"2026-12-24T08:51:31Z"}
+{"action":"handoff","agent":"moox-cmd-worker","detail":"review","task_id":16,"ts":"2026-12-24T08:54:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":17,"ts":"2026-12-24T08:59:31Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":18,"ts":"2026-12-24T08:59:37Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":16,"ts":"2026-12-24T09:00:17Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"backlog","task_id":15,"ts":"2026-12-24T09:00:23Z"}
+{"action":"move","agent":"fleet-worker","detail":"review","task_id":17,"ts":"2026-12-24T11:11:26Z"}
+{"action":"edit","agent":"fleet-worker","detail":"review","task_id":17,"ts":"2026-12-24T11:11:32Z"}
+{"action":"move","agent":"fleet-worker","detail":"review","task_id":18,"ts":"2026-12-24T11:11:38Z"}
+{"action":"edit","agent":"fleet-worker","detail":"review","task_id":18,"ts":"2026-12-24T11:11:44Z"}
+{"action":"move","agent":"fleet-worker","detail":"done","task_id":17,"ts":"2026-12-24T12:45:59Z"}
+{"action":"move","agent":"fleet-worker","detail":"done","task_id":18,"ts":"2026-12-24T12:46:07Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":19,"ts":"2026-12-24T12:46:13Z"}
+{"action":"move","agent":"worker-kleinkarten-2","detail":"in-progress","task_id":19,"ts":"2026-12-24T15:45:47Z"}
+{"action":"handoff","agent":"worker-kleinkarten-2","detail":"review","task_id":19,"ts":"2026-12-24T15:46:43Z"}
+{"action":"move","agent":"worker-kleinkarten-2","detail":"in-progress","task_id":19,"ts":"2026-12-24T17:55:27Z"}
+{"action":"handoff","agent":"worker-kleinkarten-2","detail":"review","task_id":19,"ts":"2026-12-24T17:55:34Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":19,"ts":"2026-12-24T18:09:01Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":20,"ts":"2026-12-30T19:42:24Z"}
+{"action":"move","agent":"karr-main","detail":"in-progress","task_id":20,"ts":"2026-12-30T19:57:55Z"}
+{"action":"handoff","agent":"karr-main","detail":"review","task_id":20,"ts":"2026-12-30T19:58:26Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":21,"ts":"2026-12-30T20:23:27Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":22,"ts":"2026-12-30T20:23:33Z"}
+{"action":"move","agent":"p5-moox-cmd","detail":"done","task_id":20,"ts":"2026-12-30T20:24:04Z"}
+{"action":"edit","agent":"p5-moox-cmd","detail":"done","task_id":20,"ts":"2026-12-30T20:24:10Z"}
+{"action":"move","agent":"p5-moox-cmd","detail":"in-progress","task_id":21,"ts":"2026-12-30T20:24:38Z"}
+{"action":"move","agent":"p5-moox-cmd","detail":"in-progress","task_id":22,"ts":"2026-12-30T20:24:44Z"}
+{"action":"edit","agent":"p5-moox-cmd","detail":"in-progress","task_id":21,"ts":"2026-12-30T20:27:16Z"}
+{"action":"handoff","agent":"p5-moox-cmd","detail":"review","task_id":21,"ts":"2026-12-30T20:31:25Z"}
+{"action":"handoff","agent":"p5-moox-cmd","detail":"review","task_id":22,"ts":"2026-12-30T20:31:32Z"}
+{"action":"move","agent":"moox-cmd-release-manager","detail":"done","task_id":21,"ts":"2026-12-30T20:34:10Z"}
+{"action":"edit","agent":"moox-cmd-release-manager","detail":"done","task_id":21,"ts":"2026-12-30T20:34:16Z"}
+{"action":"move","agent":"moox-cmd-release-manager","detail":"done","task_id":22,"ts":"2026-12-30T20:34:25Z"}
+{"action":"edit","agent":"moox-cmd-release-manager","detail":"done","task_id":22,"ts":"2026-12-30T20:34:31Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"backlog","task_id":15,"ts":"2026-12-31T17:40:16Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":15,"ts":"2026-12-31T17:40:22Z"}
